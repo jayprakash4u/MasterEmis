@@ -67,13 +67,21 @@ export function LandingHero(){
     observer.observe(statsSection);
     return ()=>{observer.disconnect();cancelAnimationFrame(frame)};
   },[]);
-  return <div className="hero-only-page">
+  return <div className="hero-only-page home-page">
     <SiteHeader page="home"/>
     <main id="top" className="illustrated-hero sketch-layout">
       <div className="hero-backdrop" aria-hidden="true"><span className="decor-grid"/><span className="decor-arc decor-arc-one"/><span className="decor-arc decor-arc-two"/><span className="decor-orbit"><i/><i/><i/></span><span className="decor-leaf decor-leaf-one"/><span className="decor-leaf decor-leaf-two"/><span className="decor-dots"/><span className="decor-ribbon ribbon-one"/><span className="decor-ribbon ribbon-two"/><span className="decor-ribbon ribbon-three"/></div>
       <div className="hero-doodle hero-doodle-one">✦</div><div className="hero-doodle hero-doodle-two">✦</div>
       <div className="shell illustrated-grid">
-        <div className="illustrated-copy"><span className="illustrated-label"><i/> Smart school management system</span><h1>Run your school<br/><span>smarter.</span><br/>Keep everyone connected.</h1><p>One intelligent platform for administration, academics, finance and communication—so your whole school can move forward together.</p><div className="illustrated-actions"><a className="btn btn-primary" href="#request-demo">Request a demo</a><a className="hero-text-link" href="#">See how it works <ArrowDown size={16}/></a></div></div>
+        <div className="illustrated-copy">
+          <span className="illustrated-label"><i /> Smart school management system</span>
+          <h1>Run your school<br className="hero-desktop-break" />{" "}<span>smarter.</span><br className="hero-desktop-break" />{" "}<span className="hero-tagline">Keep everyone connected.</span></h1>
+          <p>One intelligent platform for administration, academics, finance and communication—so your whole school can move forward together.</p>
+          <div className="illustrated-actions">
+            <a className="btn btn-primary" href="#request-demo">Request a demo</a>
+            <a className="hero-text-link" href="#device-views">See how it works <ArrowDown size={16} aria-hidden="true" /></a>
+          </div>
+        </div>
         <div className="illustrated-art generated-art generated-art-portrait"><Image src="/images/masteremis-hero-illustration-v2.png" alt="Confident school administrator using Masteremis while walking with a laptop" width={1024} height={1536} priority/><div className="figure-note"><span>One connected system</span><strong>For your whole institution</strong></div></div>
       </div>
       <section className="hero-stats" aria-label="Masteremis at a glance" ref={statsRef}><div className="hero-stats-inner">{heroStats.map(({value,suffix,decimals,label,icon},index)=><div className="hero-stat" key={label}><HeroStatIcon name={icon}/><div className="hero-stat-copy"><strong aria-label={value}>{new Intl.NumberFormat("en-US",{minimumFractionDigits:decimals,maximumFractionDigits:decimals}).format(counts[index])}{suffix}</strong><span>{label}</span></div></div>)}</div></section>

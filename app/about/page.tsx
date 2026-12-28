@@ -102,12 +102,22 @@ export default function AboutPage() {
 
         <section className={`${styles.shell} ${styles.section} ${styles.purpose}`} aria-label="Vision and mission">
           <div className={styles.split}>
-            <div><p className={styles.label}>Our vision</p><h2>A Smarter Future for Every School.</h2><p>We envision schools where staff can find the information they need and where families can stay connected to school life.</p></div>
+            <div>
+              <p className={styles.label}>Our vision</p>
+              <h2>A Smarter Future for Every School.</h2>
+              <p>We envision schools where the people supporting a student have the information they need to work together. Teachers can follow attendance and academic progress, administrators can see what needs attention, and families can stay informed about school life.</p>
+              <p>Whether an institution serves one campus or several, we want its teams to make everyday decisions with a clear picture of what’s happening and more time to act on it.</p>
+            </div>
             <AboutMotion><AboutArt scene="campus" label="Architectural illustration of a school campus" /></AboutMotion>
           </div>
           <div className={styles.split}>
             <AboutMotion><AboutArt scene="people" label="Members of the school community connected through one platform" /></AboutMotion>
-            <div><p className={styles.label}>Our mission</p><h2>Simplifying the Work Behind Great Education.</h2><p>Our aim is to make school administration easier to manage, so teams can spend more of their time supporting students and teachers.</p></div>
+            <div>
+              <p className={styles.label}>Our mission</p>
+              <h2>Simplifying the Work Behind Great Education.</h2>
+              <p>We build tools that bring admissions, student records, attendance, results, fees, and communication into one workspace. Our aim is to make routine tasks easier to coordinate across the front office, classroom, and finance team.</p>
+              <p>We use feedback from education teams to guide what we improve, with a focus on making common tasks easy to learn and information easy to find. That gives staff more time to support students and teachers.</p>
+            </div>
           </div>
         </section>
 

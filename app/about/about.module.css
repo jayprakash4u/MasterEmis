@@ -107,3 +107,6 @@
   .timeline li { border-top: 0; border-left: 2px solid #a1bea6; padding: 0 0 24px 18px; }
   .timeline li::before { top: 3px; left: -8px; }
 }
+@media (641px <= width <= 780px) {
+  .hero .split { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); }
+}

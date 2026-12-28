@@ -76,7 +76,7 @@
 }
 .moduleList li { border-bottom: 1px solid #dce5da; }
 .moduleList li > :is(a, span) {
-  min-height: 42px;
+  min-height: 44px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -97,4 +97,7 @@
 .moduleList svg { margin-inline-start: auto; flex-shrink: 0; color: #35664c; }
 @media (max-width: 420px) {
   .moduleList { grid-template-columns: 1fr; }
+}
+@media (701px <= width <= 900px) {
+  .moduleList { grid-template-columns: minmax(0, 1fr); }
 }

@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronDown, LayoutGrid, Menu, Monitor, PanelsTopLeft, ReceiptText, Smartphone, X } from "lucide-react";
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { ChevronDown, LayoutGrid, LogIn, Menu, Monitor, PanelsTopLeft, ReceiptText, Smartphone, X } from "lucide-react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { educationSectors } from "./education-sector-data";
 
 const productLinks = [
@@ -28,19 +28,45 @@ export function SiteHeader({ page }: { page: "home" | "features" | "modules" | "
   const [open, setOpen] = useState(false);
   const products = useRef<HTMLDetailsElement>(null);
   const solutions = useRef<HTMLDetailsElement>(null);
+  const menuTrigger = useRef<HTMLButtonElement>(null);
+  const drawerClose = useRef<HTMLButtonElement>(null);
   const homeSection = (id: string) => `${page === "home" ? "" : "/"}#${id}`;
-  const close = () => {
+  const close = useCallback(() => {
     setOpen(false);
     if (products.current) products.current.open = false;
     if (solutions.current) solutions.current.open = false;
+  }, []);
+  const dismissDrawer = () => {
+    close();
+    menuTrigger.current?.focus();
   };
   const handleDropdownKey = (event: KeyboardEvent<HTMLDetailsElement>) => {
     if (event.key !== "Escape" || !event.currentTarget.open) return;
+    event.stopPropagation();
     event.currentTarget.open = false;
     event.currentTarget.querySelector("summary")?.focus();
   };
+  const handleDrawerKey = (event: KeyboardEvent<HTMLElement>) => {
+    if (!open) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      dismissDrawer();
+    }
+    if (event.key !== "Tab") return;
+    const controls = Array.from(event.currentTarget.querySelectorAll<HTMLElement>("a[href], button, summary"))
+      .filter(control => control.getClientRects().length > 0 && (control.tagName === "SUMMARY" || !control.closest("details:not([open])")));
+    const first = controls[0];
+    const last = controls.at(-1);
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last?.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first?.focus();
+    }
+  };
   const openOnHover = (event: ReactPointerEvent<HTMLDetailsElement>) => {
-    if (event.pointerType === "mouse" && window.matchMedia("(min-width: 801px) and (any-hover: hover)").matches) {
+    if (event.pointerType === "mouse" && window.matchMedia("(min-width: 1101px) and (any-hover: hover)").matches) {
       event.currentTarget.open = true;
     }
   };
@@ -48,7 +74,7 @@ export function SiteHeader({ page }: { page: "home" | "features" | "modules" | "
     const menu = event.currentTarget;
     if (
       event.pointerType === "mouse" &&
-      window.matchMedia("(min-width: 801px) and (any-hover: hover)").matches &&
+      window.matchMedia("(min-width: 1101px) and (any-hover: hover)").matches &&
       !menu.contains(document.activeElement)
     ) {
       menu.open = false;
@@ -66,16 +92,36 @@ export function SiteHeader({ page }: { page: "home" | "features" | "modules" | "
     return () => document.removeEventListener("pointerdown", dismissDropdowns);
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const mobile = window.matchMedia("(max-width: 1100px)");
+    const body = document.body;
+    const originalOverflow = body.style.overflow;
+    body.style.overflow = "hidden";
+    drawerClose.current?.focus();
+    const closeWhenWide = () => { if (!mobile.matches) close(); };
+    mobile.addEventListener("change", closeWhenWide);
+    return () => {
+      body.style.overflow = originalOverflow;
+      mobile.removeEventListener("change", closeWhenWide);
+    };
+  }, [open, close]);
+
   return (
     <header className="hero-nav">
       <div className="shell hero-nav-inner">
         <Link className="brand masteremis-logo" href={homeSection("top")} aria-label="Master EMIS home" onClick={close}>
           <Image src="/images/masteremis-logo-original.png" alt="Master EMIS — Education Management Information System" width={1378} height={307} priority />
         </Link>
-        <button className="hero-menu" type="button" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(value => !value)}>
+        <button ref={menuTrigger} className="hero-menu" type="button" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="site-menu" onClick={() => open ? dismissDrawer() : setOpen(true)}>
           {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </button>
-        <nav id="site-menu" className={open ? "is-open" : ""} aria-label="Primary navigation">
+        {open && <div className="hero-nav-scrim" aria-hidden="true" onClick={dismissDrawer} />}
+        <nav id="site-menu" className={open ? "is-open" : ""} aria-label="Primary navigation" onKeyDown={handleDrawerKey}>
+          <div className="hero-nav-drawer-header">
+            <span>Menu</span>
+            <button ref={drawerClose} type="button" aria-label="Close navigation" onClick={dismissDrawer}><X size={22} aria-hidden="true" /></button>
+          </div>
           <Link className={page === "home" ? "active" : undefined} href={homeSection("top")} aria-current={page === "home" ? "page" : undefined} onClick={close}>Home</Link>
           <Link className={page === "features" ? "active" : undefined} href="/features" aria-current={page === "features" ? "page" : undefined} onClick={close}>Features</Link>
           <details className={`product-nav${page === "products" ? " product-nav-current" : ""}`} name="header-dropdown" ref={products} onKeyDown={handleDropdownKey} onPointerEnter={openOnHover} onPointerLeave={closeOnHoverLeave}>
@@ -107,12 +153,11 @@ export function SiteHeader({ page }: { page: "home" | "features" | "modules" | "
           <Link className={page === "pricing" ? "active" : undefined} href="/pricing" aria-current={page === "pricing" ? "page" : undefined} onClick={close}>Pricing</Link>
           <Link className={page === "contact" ? "active" : undefined} href="/contact" aria-current={page === "contact" ? "page" : undefined} onClick={close}>Contact</Link>
           <div className="hero-nav-mobile-actions">
-            <a href="#" onClick={close}>Log in</a>
             <Link className="hero-nav-mobile-demo" href={homeSection("request-demo")} onClick={close}>Request a demo</Link>
           </div>
         </nav>
         <div className="hero-nav-actions">
-          <a href="#">Log in</a>
+          <a className="hero-nav-login" href="#" onClick={close}><LogIn size={16} aria-hidden="true" />Log in</a>
           <Link className="btn btn-primary btn-sm" href={homeSection("request-demo")} onClick={close}>Request a demo</Link>
         </div>
       </div>

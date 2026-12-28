@@ -18,13 +18,16 @@ export default function ContactPage() {
       <SiteHeader page="contact" />
       <main id="top" className={styles.main}>
         <section className={styles.contactDetails} aria-labelledby="contact-title">
-          <h1 id="contact-title">Contact Masteremis</h1>
+          <header className={styles.contactHeader}>
+            <h1 id="contact-title">Contact us</h1>
+          </header>
           <dl className={styles.detailGrid}>
             <div>
               <dt><Mail size={18} aria-hidden="true" /> Email</dt>
               <dd>
                 <a href="mailto:support@meropathshala.com">support@meropathshala.com</a>
                 <a href="mailto:sales@meropathshala.com">sales@meropathshala.com</a>
+                <a href="mailto:info@masteremis.com">info@masteremis.com</a>
               </dd>
             </div>
             <div>
@@ -48,11 +51,8 @@ export default function ContactPage() {
           <section className={styles.intro} aria-labelledby="contact-intro-title">
             <h2 id="contact-intro-title">Let’s talk about <em>your institution.</em></h2>
             <p className={styles.lead}>Ask about Masteremis, explore what fits your school, or get help with your workspace.</p>
-            <a className={styles.email} href="mailto:info@masteremis.com">
-              <Mail size={19} aria-hidden="true" />info@masteremis.com <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
             <div className={styles.art}>
-              <Image src="/images/module-communication-ink.jpg" alt="" fill sizes="(max-width: 770px) 80vw, 35vw" />
+              <Image src="/images/module-communication-ink.jpg" alt="" fill sizes="(max-width: 770px) min(90vw, 360px), min(42vw, 470px)" />
             </div>
           </section>
           <ContactForm />

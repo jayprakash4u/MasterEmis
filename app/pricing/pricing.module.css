@@ -60,7 +60,7 @@
 .plan li { display: flex; align-items: flex-start; gap: 8px; padding-block: 6px; font-size: 14px; line-height: 1.4; }
 .plan li svg { color: #286c48; flex-shrink: 0; margin-top: 2px; }
 .scope { border-top: 1px solid #d9e4d7; }
-@media (max-width: 790px) {
+@media (max-width: 700px) {
   .planGrid { grid-template-columns: minmax(0, 1fr); max-width: 530px; margin-inline: auto; }
   .plan header { min-height: 0; }
 }

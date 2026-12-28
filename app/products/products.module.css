@@ -82,6 +82,12 @@
   .monitor { order: 1; }
 }
 @media (max-width: 440px) {
-  .deviceScene { grid-template-columns: minmax(0, 1fr) minmax(160px, 1.65fr) minmax(0, 1fr); }
-  .phone { border-width: 4px; padding-inline: 0; }
+  .deviceScene {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "phone phone" "first second" "third fourth";
+    gap: 11px;
+  }
+  .phone { justify-self: center; width: min(100%, 220px); border-width: 4px; padding-inline: 0; }
+  .callout { display: flex; justify-content: center; align-items: center; font-size: 12px; }
+  .callout svg { flex-shrink: 0; }
 }

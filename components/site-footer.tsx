@@ -35,7 +35,7 @@ export function SiteFooter() {
               Request a demo <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
           </div>
-          <Image className="masteremis-footer-campus" src="/images/about-school-campus.jpg" alt="" width={758} height={502} sizes="(max-width: 650px) 80vw, 44vw" />
+          <Image className="masteremis-footer-campus" src="/images/about-school-campus.jpg" alt="" width={758} height={502} sizes="(max-width: 650px) 60vw, 44vw" />
         </div>
       </div>
 

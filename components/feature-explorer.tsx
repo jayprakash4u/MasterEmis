@@ -13,6 +13,14 @@ export function FeatureExplorer() {
   const [position, setPosition] = useState({ start: true, end: false });
 
   useEffect(() => {
+    const list = track.current;
+    if (!list) return;
+    const observer = new ResizeObserver(updatePosition);
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const respectMotionPreference = () => setPlaying(!motion.matches);
     respectMotionPreference();

@@ -1,16 +1,12 @@
 .page { background: #f8f9f1; color: #193c2c; }
-.main { padding-block: clamp(30px, 6vw, 79px) clamp(28px, 4vw, 53px); }
+.main { padding-block: clamp(24px, 4vw, 51px) clamp(28px, 4vw, 53px); }
 .shell { width: min(1250px, calc(100% - clamp(34px, 8vw, 116px))); margin-inline: auto; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(17px, 4vw, 60px); align-items: stretch; }
-.intro { position: relative; display: flex; flex-direction: column; min-width: 0; isolation: isolate; overflow: clip; padding: clamp(20px, 4vw, 54px); background: #153d2c; color: #f5f8ee; border-radius: 15px 15px 56px 15px; }
-.intro::before { content: ""; position: absolute; inset: auto -60px -125px auto; width: 310px; aspect-ratio: 1; border-radius: 50%; background: repeating-radial-gradient(circle, transparent 0 17px, #a1c3a04d 18px 19px, transparent 20px 28px); z-index: -1; }
+.intro { min-width: 0; padding: clamp(6px, 2.1vw, 27px) 0; align-self: center; }
 .intro h2 { margin: 0; max-width: 13ch; font-size: clamp(28px, 3.5vw, 47px); font-weight: 730; line-height: .99; letter-spacing: -.055em; }
-.intro h1 em { color: #b9dfb8; font-style: normal; }
-.lead { max-width: 36ch; margin: 15px 0 0; line-height: 1.55; font-size: clamp(15px, 1.45vw, 18px); color: #e0eee0; }
-.email { display: flex; align-items: center; gap: 8px; align-self: start; overflow-wrap: anywhere; padding-block: 8px; margin-top: 14px; border-bottom: 1px solid #9ac1a6; font-weight: 650; font-size: clamp(13px, 1.35vw, 16px); }
-.email svg { flex-shrink: 0; }
-.email:hover { color: #c3eac0; }
-.art { position: relative; width: min(100%, 385px); aspect-ratio: 1.85; margin-top: clamp(15px, 3vw, 40px); mix-blend-mode: screen; }
-.art img { object-fit: contain; object-position: left center; filter: grayscale(1) invert(1); }
+.intro h2 em { color: #2c6a49; font-style: normal; }
+.lead { max-width: 36ch; margin: 15px 0 0; line-height: 1.55; font-size: clamp(15px, 1.45vw, 18px); color: #486454; }
+.art { position: relative; width: min(100%, 470px); aspect-ratio: 1.25; margin-top: clamp(12px, 2vw, 26px); mix-blend-mode: multiply; }
+.art img { object-fit: contain; object-position: left center; }
 .form { display: grid; align-content: center; gap: 19px; min-width: 0; background: #fff; border: 1px solid #d6e3d6; border-radius: 15px; padding: clamp(18px, 3.5vw, 45px); }
 .form h2 { margin: 0; font-size: clamp(24px, 3.2vw, 44px); line-height: 1.05; font-weight: 720; letter-spacing: -.04em; }
 .form p { margin: 6px 0 0; color: #4b6555; font-size: .92rem; line-height: 1.4; }
@@ -23,13 +19,13 @@
 .submit button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 13px; border: none; border-radius: 7px; background: #21563d; color: #fff; font-weight: 650; cursor: pointer; }
 .submit button:hover { background: #2b6c4e; }
 .main :is(a, input, select, textarea, button):focus-visible { outline: 2px solid #32764f; outline-offset: 3px; }
-.intro a:focus-visible { outline-color: #d5f2d5; }
 .quickLinks { display: flex; justify-content: center; gap: 8px 24px; flex-wrap: wrap; margin: 17px 16px 0; }
 .quickLinks a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; color: #286549; font-weight: 650; text-underline-offset: 4px; }
 .quickLinks a:hover { text-decoration: underline; }
 @media (max-width: 770px) {
   .shell { grid-template-columns: minmax(0, 1fr); }
-  .art { max-height: 160px; }
+  .intro { order: 1; }
+  .art { width: min(100%, 360px); }
 }
 @media (max-width: 450px) {
   .fields { grid-template-columns: minmax(0, 1fr); }
@@ -37,28 +33,28 @@
 
 .contactDetails {
   width: min(1250px, calc(100% - clamp(34px, 8vw, 116px)));
-  margin: 0 auto clamp(23px, 3.5vw, 44px);
-  padding: clamp(16px, 3vw, 34px);
-  background: #e8f1e4;
-  border: 1px solid #c8dac9;
-  border-radius: 15px;
+  margin: 0 auto clamp(24px, 4vw, 49px);
 }
-.contactDetails h1 { margin: 0 0 13px; font-size: clamp(32px, 4.4vw, 58px); line-height: 1.02; letter-spacing: -.03em; font-weight: 720; }
-.detailGrid { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #bfd4c0; }
-.detailGrid > div { min-width: 0; padding: 14px 12px; }
-.detailGrid > div + div { border-inline-start: 1px solid #c8dac9; }
-.detailGrid dt { display: flex; align-items: center; gap: 7px; font-weight: 700; }
+.contactHeader { margin-bottom: clamp(12px, 2vw, 22px); }
+.contactDetails h1 { margin: 0; font-size: clamp(34px, 4.5vw, 60px); line-height: 1.02; letter-spacing: -.045em; font-weight: 730; }
+.detailGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .8fr) minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: 0 clamp(15px, 3vw, 44px);
+  margin: 0;
+  padding: clamp(13px, 2.2vw, 26px) 0;
+  border-block: 1px solid #ceddce;
+}
+.detailGrid > div { min-width: 0; }
+.detailGrid dt { display: flex; align-items: center; gap: 7px; font-size: 16px; font-weight: 720; }
 .detailGrid dt svg { color: #32764f; flex-shrink: 0; stroke-width: 1.5; }
-.detailGrid dd { margin: 5px 0 0; color: #486454; font-size: .97rem; line-height: 1.5; overflow-wrap: anywhere; }
-.detailGrid dd a { display: block; text-underline-offset: 3px; }
-.detailGrid dd a:hover { text-decoration: underline; }
+.detailGrid dd { margin: 5px 0 0; color: #385849; font-size: .94rem; line-height: 1.55; overflow-wrap: anywhere; }
+.detailGrid dd a { display: table; color: #225c41; text-underline-offset: 3px; }
+.detailGrid dd a:hover, .detailGrid dd a:focus-visible { text-decoration: underline; }
 .detailGrid address { font-style: normal; }
-@media (max-width: 900px) {
-  .detailGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .detailGrid > div:nth-child(odd) { border-inline-start: 0; }
-  .detailGrid > div:nth-child(n+3) { border-top: 1px solid #c8dac9; }
+@media (max-width: 850px) {
+  .detailGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 17px; }
 }
-@media (max-width: 440px) {
-  .detailGrid { grid-template-columns: minmax(0, 1fr); }
-  .detailGrid > div + div { border-inline-start: 0; border-top: 1px solid #c8dac9; }
+@media (max-width: 490px) {
+  .detailGrid { grid-template-columns: minmax(0, 1fr); row-gap: 12px; }
 }
