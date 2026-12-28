@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 250" role="img" aria-labelledby="title desc">
+  <title id="title">Master EMIS</title>
+  <desc id="desc">Master EMIS Education Management Information System</desc>
+  <defs>
+    <linearGradient id="word" x1="0" x2="1">
+      <stop offset="0" stop-color="#102F25"/>
+      <stop offset="1" stop-color="#14532D"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" x2="1">
+      <stop offset="0" stop-color="#0B9A4A"/>
+      <stop offset="1" stop-color="#1DB35A"/>
+    </linearGradient>
+  </defs>
+  <!-- graduation cap -->
+  <path fill="#103B2D" d="M24 52 131 5a16 16 0 0 1 12 0l108 41c8 3 8 13 0 16l-105 43a19 19 0 0 1-14 0L24 70c-10-3-10-14 0-18Z"/>
+  <path fill="#14532D" d="M61 75v22c0 21 35 38 78 38s78-17 78-38V73l-71 29a19 19 0 0 1-14 0Z" opacity=".96"/>
+  <path fill="none" stroke="#103B2D" stroke-width="8" stroke-linecap="round" d="M241 54v47"/>
+  <path fill="#16A653" d="M230 98h22l8 31c2 9-5 17-14 17h-10c-9 0-16-8-14-17Z"/>
+  <!-- sweeping M curve -->
+  <path fill="none" stroke="url(#green)" stroke-width="21" stroke-linecap="round" d="M15 184C36 101 116 62 224 73"/>
+  <path fill="none" stroke="#0C7D3F" stroke-width="4" stroke-linecap="round" d="M15 184C43 112 116 78 218 83" opacity=".45"/>
+  <!-- wordmark -->
+  <g font-family="Arial, Helvetica, sans-serif" font-style="italic" font-weight="800">
+    <text x="66" y="185" font-size="137" letter-spacing="-8" fill="url(#word)">Master</text>
+    <text x="664" y="185" font-size="137" letter-spacing="-7" fill="url(#green)">EMIS</text>
+  </g>
+  <!-- descriptor -->
+  <g fill="#4B5B53" font-family="Arial, Helvetica, sans-serif" font-weight="600">
+    <path d="M15 224h86v4H15zM1018 224h87v4h-87z"/>
+    <text x="122" y="237" font-size="34" letter-spacing="-.3">Education Management Information System</text>
+  </g>
+</svg>

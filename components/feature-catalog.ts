@@ -1,0 +1,15 @@
+export const features = [
+  { preview: "admissions", title: "Admissions", text: "Organize applications and enroll new students." },
+  { preview: "records", title: "Student records", text: "Keep student profiles and academic history together." },
+  { preview: "attendance", title: "Attendance", text: "Record daily attendance and spot patterns." },
+  { preview: "staff", title: "Staff records", text: "Maintain staff profiles and role information." },
+  { preview: "timetable", title: "Timetables", text: "Organize class and teacher schedules." },
+  { preview: "exams", title: "Examinations", text: "Coordinate exams and record grades." },
+  { preview: "results", title: "Results", text: "Organize results so academic progress is easier to review." },
+  { preview: "library", title: "Library", text: "Manage library resources and borrowing." },
+  { preview: "fees", title: "Fee management", text: "Organize billing and keep track of fee payments." },
+  { preview: "payroll", title: "HR & payroll", text: "Coordinate staff administration and payroll workflows." },
+  { preview: "transport", title: "Transport", text: "Keep school transport information organized." },
+  { preview: "communication", title: "School communication", text: "Share updates with staff, students, and families." },
+  { preview: "reports", title: "Reports & analytics", text: "Review attendance, academic, and fee information." },
+] as const;
