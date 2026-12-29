@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { educationSectors } from "./education-sector-data";
 
@@ -10,14 +11,14 @@ export function EducationSectors() {
           <p>Find the right fit for your school, campus, or training institute.</p>
         </div>
         <ul className="sectors-grid">
-          {educationSectors.map(({ id, title, description }) => (
+          {educationSectors.map(({ id, slug, title, description }) => (
             <li key={title} id={id} className="sector-card">
               <span className="sector-art" aria-hidden="true" />
               <h3>{title}</h3>
               <p>{description}</p>
-              <a href={`mailto:info@masteremis.com?subject=${encodeURIComponent(`Masteremis demo for ${title}`)}`} aria-label={`Request a Masteremis demo for ${title}`}>
+              <Link href={`/solutions/${slug}`} aria-label={`Explore Masteremis for ${title}`}>
                 <ArrowRight size={21} aria-hidden="true" />
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

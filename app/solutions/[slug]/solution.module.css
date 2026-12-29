@@ -1,0 +1,59 @@
+.page { color: #15392b; background: #fbfaf4; }
+.shell { width: min(1320px, calc(100% - clamp(32px, 8vw, 124px))); margin-inline: auto; }
+.hero { background: var(--surface, #e4ede0); padding-block: clamp(38px, 7vw, 96px); border-bottom: 1px solid #cadbcd; }
+.hero[data-sector="colleges"] { --surface: #eeebf5; }
+.hero[data-sector="montessori"] { --surface: #f7eada; }
+.hero[data-sector="tuition-centers"] { --surface: #e5f1df; }
+.hero[data-sector="training-institutes"] { --surface: #e5eff4; }
+.hero[data-sector="universities"] { --surface: #dbeadd; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(18px, 5vw, 76px); align-items: center; }
+.back, .link { color: #285e43; text-decoration: underline; text-underline-offset: 4px; font-weight: 650; }
+.hero h1 { margin: 12px 0 0; font-size: clamp(37px, 5.5vw, 79px); line-height: 1.01; letter-spacing: -.052em; font-weight: 740; text-wrap: balance; }
+.hero p, .work li span span { color: #435e4e; line-height: 1.55; }
+.hero p { margin: 14px 0 0; max-width: 45ch; font-size: clamp(16px, 1.5vw, 19px); }
+.actions { display: flex; gap: 10px 19px; align-items: center; flex-wrap: wrap; margin-top: 21px; }
+.button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; background: #1b5339; color: white; border-radius: 8px; font-weight: 650; }
+.button:hover { background: #2a6949; }
+.art { width: 100%; aspect-ratio: 4 / 3; background: #22543b; mask: url("/images/sector-architecture.png") 0 0 / 300% 200% no-repeat; }
+.work { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: clamp(16px, 5vw, 65px); padding-block: clamp(35px, 6vw, 75px); scroll-margin-top: 88px; }
+.work h2 { margin: 0; font-size: clamp(28px, 3.6vw, 50px); line-height: 1.05; letter-spacing: -.04em; font-weight: 720; }
+.work ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid #cbdacd; }
+.work li { border-bottom: 1px solid #cbdacd; }
+.work li a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 6px; }
+.work li a:hover { background: #edf3e7; }
+.work li strong, .work li span span { display: block; }
+.work li strong { font-size: 18px; }
+.work svg, .related svg { flex-shrink: 0; }
+.related { border-top: 1px solid #cbdacd; padding-block: 18px 27px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.related h2 { margin: 0; width: 100%; font-size: 19px; font-weight: 700; }
+.related a { display: inline-flex; min-height: 44px; align-items: center; gap: 4px; text-underline-offset: 4px; }
+.related a:hover { text-decoration: underline; }
+.page main a:focus-visible { outline: 2px solid #347a51; outline-offset: 3px; }
+@media (max-width: 740px) {
+  .split, .work { grid-template-columns: minmax(0, 1fr); }
+  .art { width: min(100%, 390px); justify-self: center; }
+}
+
+.example { background: #eaf1e5; padding-block: clamp(28px, 5vw, 62px); }
+.exampleArt { position: relative; aspect-ratio: 1.55; mix-blend-mode: multiply; }
+.exampleArt img { object-fit: contain; }
+.exampleLabel { margin: 0 0 8px; color: #35684b; font-weight: 650; font-size: 14px; }
+.example h2 { margin: 0; font-size: clamp(26px, 3.7vw, 49px); line-height: 1.05; letter-spacing: -.04em; font-weight: 720; }
+.example ol { margin: 14px 0 0; padding-inline-start: 25px; }
+.example li { padding: 8px 0 8px 5px; border-bottom: 1px solid #c5d8c5; }
+.example li::marker { color: #286348; font-weight: 750; }
+@media (max-width: 740px) {
+  .exampleArt { order: 1; aspect-ratio: 1.85; max-height: 260px; }
+}
+
+.teamGuide { padding-block: clamp(30px, 5vw, 63px); }
+.teamGuide h2, .demoGuide h2 { margin: 0; font-size: clamp(25px, 3vw, 42px); line-height: 1.08; letter-spacing: -.04em; font-weight: 720; }
+.teamGuide dl { margin: 18px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px clamp(14px, 4vw, 50px); }
+.teamGuide dl > div { border-top: 2px solid #9dbca3; padding-top: 10px; }
+.teamGuide dt { font-size: 18px; font-weight: 700; }
+.teamGuide dd { margin: 5px 0 0; color: #435e4e; line-height: 1.52; }
+.demoGuide { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 13px 24px; background: #e6efe2; border-radius: 12px; padding: clamp(17px, 3vw, 36px); margin-bottom: clamp(24px, 4vw, 45px); }
+.demoGuide p { max-width: 62ch; color: #435e4e; line-height: 1.55; margin: 8px 0 0; }
+@media (max-width: 650px) {
+  .teamGuide dl { grid-template-columns: minmax(0, 1fr); }
+}

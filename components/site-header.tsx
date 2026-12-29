@@ -24,7 +24,7 @@ const productLinks = [
   },
 ];
 
-export function SiteHeader({ page }: { page: "home" | "features" | "modules" | "about" | "pricing" | "products" | "contact" }) {
+export function SiteHeader({ page }: { page: "home" | "features" | "modules" | "about" | "pricing" | "products" | "contact" | "solutions" }) {
   const [open, setOpen] = useState(false);
   const products = useRef<HTMLDetailsElement>(null);
   const solutions = useRef<HTMLDetailsElement>(null);
@@ -144,8 +144,8 @@ export function SiteHeader({ page }: { page: "home" | "features" | "modules" | "
           <details className="product-nav" name="header-dropdown" ref={solutions} onKeyDown={handleDropdownKey} onPointerEnter={openOnHover} onPointerLeave={closeOnHoverLeave}>
             <summary>Solutions <ChevronDown size={14} aria-hidden="true" /></summary>
             <ul className="product-nav-panel solutions-nav-panel">
-              {educationSectors.map(({ id, title }) => (
-                <li key={id}><Link href={homeSection(id)} onClick={close}>{title}</Link></li>
+              {educationSectors.map(({ id, slug, title }) => (
+                <li key={id}><Link href={`/solutions/${slug}`} onClick={close}>{title}</Link></li>
               ))}
             </ul>
           </details>
